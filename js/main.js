@@ -1,12 +1,33 @@
 /**
- * ABCD CARS - MAIN APPLICATION LOGIC
+ * Moguls Luxury Car Limited - MAIN APPLICATION LOGIC
  * Navigation, Mobile Drawer & Dock, VIP Form Submissions, Smooth Interactions
- * Designed & Developed for ABCD Car by RightClicks.lk
+ * Designed & Developed for Moguls Luxury Car Limited by RightClicks.lk
  */
 
 document.addEventListener("DOMContentLoaded", () => {
+  // Subtle entrance motion for major content blocks
+  const revealTargets = document.querySelectorAll(
+    ".marketplace-header, .marketplace-toolbar, .car-card, .calc-grid, .contact-card-wrap, .hero-spec-card, .showcase-banner-card"
+  );
+  revealTargets.forEach((element) => element.classList.add("reveal-on-scroll"));
+
+  if ("IntersectionObserver" in window) {
+    const revealObserver = new IntersectionObserver((entries, observer) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("is-visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12, rootMargin: "0px 0px -40px" });
+
+    revealTargets.forEach((element) => revealObserver.observe(element));
+  } else {
+    revealTargets.forEach((element) => element.classList.add("is-visible"));
+  }
+
   // 1. Sticky Navigation on Scroll
-  const header = document.querySelector(".site-header");
+  const header = document.querySelector(".site-header, .navbar");
   window.addEventListener("scroll", () => {
     if (window.scrollY > 30) {
       header.classList.add("scrolled");
@@ -23,16 +44,24 @@ document.addEventListener("DOMContentLoaded", () => {
   const mobileNavLinks = document.querySelectorAll(".mobile-nav-link");
 
   const openMobileMenu = () => {
-    if (mobileDrawer) mobileDrawer.classList.add("active");
+    if (mobileDrawer) {
+      mobileDrawer.classList.add("active");
+      mobileDrawer.setAttribute("aria-hidden", "false");
+    }
     if (mobileBackdrop) mobileBackdrop.classList.add("active");
     if (mobileToggle) mobileToggle.classList.add("open");
+    if (mobileToggle) mobileToggle.setAttribute("aria-expanded", "true");
     document.body.style.overflow = "hidden";
   };
 
   const closeMobileMenu = () => {
-    if (mobileDrawer) mobileDrawer.classList.remove("active");
+    if (mobileDrawer) {
+      mobileDrawer.classList.remove("active");
+      mobileDrawer.setAttribute("aria-hidden", "true");
+    }
     if (mobileBackdrop) mobileBackdrop.classList.remove("active");
     if (mobileToggle) mobileToggle.classList.remove("open");
+    if (mobileToggle) mobileToggle.setAttribute("aria-expanded", "false");
     document.body.style.overflow = "";
   };
 
@@ -195,9 +224,9 @@ document.addEventListener("DOMContentLoaded", () => {
       const input = newsletterForm.querySelector("input");
       if (input && input.value) {
         if (window.showToast) {
-          window.showToast("Subscribed to ABCD Car VIP Private Inventory Drops!");
+          window.showToast("Subscribed to Moguls Luxury Car Limited VIP Private Inventory Drops!");
         } else {
-          alert("Subscribed to ABCD Car VIP Private Inventory Drops!");
+          alert("Subscribed to Moguls Luxury Car Limited VIP Private Inventory Drops!");
         }
         input.value = "";
       }

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72">
+  <defs>
+    <linearGradient id="shield" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#202933" />
+      <stop offset="1" stop-color="#090d12" />
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop stop-color="#f0d99b" />
+      <stop offset=".52" stop-color="#c5a45f" />
+      <stop offset="1" stop-color="#8f6b32" />
+    </linearGradient>
+  </defs>
+  <path d="M36 3 62 13v19c0 17-11 29-26 37C21 61 10 49 10 32V13z" fill="url(#shield)" stroke="url(#gold)" stroke-width="1.7" />
+  <path d="M36 8 57 16v16c0 14-9 25-21 32-12-7-21-18-21-32V16z" fill="none" stroke="#d7bc7c" stroke-opacity=".48" />
+  <path d="m23 25 1-7 6 6 6-9 6 9 6-6 1 7v3H23z" fill="none" stroke="url(#gold)" stroke-linejoin="round" stroke-width="1.5" />
+  <circle cx="24" cy="17.5" r="1.2" fill="#f0d99b" />
+  <circle cx="36" cy="15" r="1.2" fill="#f0d99b" />
+  <circle cx="48" cy="17.5" r="1.2" fill="#f0d99b" />
+  <text x="36" y="54" fill="url(#gold)" font-family="Georgia, serif" font-size="35" font-weight="600" text-anchor="middle">M</text>
+</svg>

@@ -1,0 +1,137 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function ownsAccount(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    function isVerifiedStaff() {
+      return request.auth != null
+        && request.auth.token.email == 'alexanderahmed1255@gmail.com'
+        && request.auth.token.email_verified == true;
+    }
+
+    match /users/{userId} {
+      allow read: if ownsAccount(userId);
+      allow create, update: if ownsAccount(userId)
+        && request.resource.data.keys().hasOnly([
+          'displayName', 'phone', 'serviceRegion', 'preferredContact', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'displayName', 'phone', 'serviceRegion', 'preferredContact', 'updatedAt'
+        ])
+        && request.resource.data.displayName is string
+        && request.resource.data.displayName.size() <= 80
+        && request.resource.data.phone is string
+        && request.resource.data.phone.size() <= 40
+        && request.resource.data.serviceRegion in [
+          'Sweden', 'United States', 'Portugal', 'France', 'Other'
+        ]
+        && request.resource.data.preferredContact in ['Email', 'WhatsApp', 'Phone']
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if false;
+
+      match /savedCars/{vehicleId} {
+        allow read, delete: if ownsAccount(userId);
+        allow create: if ownsAccount(userId)
+          && request.resource.data.keys().hasOnly([
+            'vehicleId', 'brand', 'model', 'year', 'price', 'image', 'category', 'savedAt', 'notes'
+          ])
+          && request.resource.data.keys().hasAll([
+            'vehicleId', 'brand', 'model', 'year', 'price', 'image', 'category', 'savedAt', 'notes'
+          ])
+          && request.resource.data.vehicleId == vehicleId
+          && request.resource.data.brand is string
+          && request.resource.data.brand.size() <= 60
+          && request.resource.data.model is string
+          && request.resource.data.model.size() <= 120
+          && request.resource.data.year is int
+          && request.resource.data.price is number
+          && request.resource.data.price >= 0
+          && request.resource.data.image is string
+          && request.resource.data.image.size() <= 2048
+          && request.resource.data.category is string
+          && request.resource.data.category.size() <= 60
+          && request.resource.data.savedAt == request.time
+          && request.resource.data.notes is string
+          && request.resource.data.notes.size() <= 500;
+        allow update: if ownsAccount(userId)
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['notes'])
+          && request.resource.data.keys().hasOnly([
+            'vehicleId', 'brand', 'model', 'year', 'price', 'image', 'category', 'savedAt', 'notes'
+          ])
+          && request.resource.data.notes is string
+          && request.resource.data.notes.size() <= 500;
+      }
+
+      match /requests/{requestId} {
+        allow read: if ownsAccount(userId) || isVerifiedStaff();
+        allow create: if ownsAccount(userId)
+          && request.resource.data.keys().hasOnly([
+            'type', 'vehicleTitle', 'preferredDate', 'message', 'status', 'createdAt',
+            'clientUid', 'clientName', 'clientEmail', 'clientPhone', 'preferredContact',
+            'serviceRegion', 'appointmentDate', 'appointmentTime', 'appointmentTimeZone',
+            'staffNote', 'updatedAt'
+          ])
+          && request.resource.data.keys().hasAll([
+            'type', 'vehicleTitle', 'preferredDate', 'message', 'status', 'createdAt',
+            'clientUid', 'clientName', 'clientEmail', 'clientPhone', 'preferredContact',
+            'serviceRegion', 'appointmentDate', 'appointmentTime', 'appointmentTimeZone',
+            'staffNote', 'updatedAt'
+          ])
+          && request.resource.data.type in ['viewing', 'sourcing']
+          && request.resource.data.vehicleTitle is string
+          && request.resource.data.vehicleTitle.size() <= 150
+          && request.resource.data.preferredDate is string
+          && request.resource.data.preferredDate.size() <= 10
+          && request.resource.data.message is string
+          && request.resource.data.message.size() > 0
+          && request.resource.data.message.size() <= 2000
+          && request.resource.data.status == 'submitted'
+          && request.resource.data.clientUid == userId
+          && request.resource.data.clientEmail == request.auth.token.email
+          && request.resource.data.clientName is string
+          && request.resource.data.clientName.size() <= 80
+          && request.resource.data.clientPhone is string
+          && request.resource.data.clientPhone.size() <= 40
+          && request.resource.data.preferredContact in ['Email', 'WhatsApp', 'Phone']
+          && request.resource.data.serviceRegion in [
+            'Sweden', 'United States', 'Portugal', 'France', 'Other'
+          ]
+          && request.resource.data.appointmentDate == ''
+          && request.resource.data.appointmentTime == ''
+          && request.resource.data.appointmentTimeZone == ''
+          && request.resource.data.staffNote == ''
+          && request.resource.data.createdAt == request.time
+          && request.resource.data.updatedAt == request.time;
+        allow update: if isVerifiedStaff()
+          && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+            'status', 'appointmentDate', 'appointmentTime', 'appointmentTimeZone',
+            'staffNote', 'updatedAt'
+          ])
+          && request.resource.data.status in [
+            'submitted', 'contacted', 'confirmed', 'declined', 'completed'
+          ]
+          && request.resource.data.appointmentDate is string
+          && request.resource.data.appointmentDate.size() <= 10
+          && request.resource.data.appointmentTime is string
+          && request.resource.data.appointmentTime.size() <= 5
+          && request.resource.data.appointmentTimeZone is string
+          && request.resource.data.appointmentTimeZone.size() <= 40
+          && request.resource.data.staffNote is string
+          && request.resource.data.staffNote.size() <= 1000
+          && request.resource.data.updatedAt == request.time
+          && (
+            request.resource.data.status != 'confirmed'
+            || (
+              request.resource.data.type == 'viewing'
+              && request.resource.data.appointmentDate.size() == 10
+              && request.resource.data.appointmentTime.size() == 5
+              && request.resource.data.appointmentTimeZone.size() > 0
+            )
+          );
+        allow delete: if false;
+      }
+    }
+  }
+}

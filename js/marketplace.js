@@ -1,7 +1,7 @@
 /**
- * ABCD CARS - MARKETPLACE & INVENTORY DATA ENGINE
+ * Moguls Luxury Car Limited - MARKETPLACE & INVENTORY DATA ENGINE
  * Pre-owned & Exotic Luxury Vehicle Showcase
- * Designed & Developed for ABCD Car by RightClicks.lk
+ * Designed & Developed for Moguls Luxury Car Limited by RightClicks.lk
  */
 
 const VEHICLE_INVENTORY = [
@@ -111,25 +111,136 @@ const VEHICLE_INVENTORY = [
     description: "Dynamic Package Plus, RS Ceramic Brakes with Red Calipers, Bang & Olufsen Advanced 3D Sound System, Night Vision Assistant, and Carbon Optic Package."
   },
   {
-    id: "aurora-hypercar-2025",
-    make: "Aurora Exotics",
-    model: "Agil V12 Quad-Turbo",
-    year: 2025,
+    id: "ferrari-sf90-assetto-fiorano-2024",
+    make: "Ferrari",
+    model: "SF90 Stradale Assetto Fiorano",
+    year: 2024,
     category: "supercars",
-    price: 550000,
-    mileage: "450 km (Delivery)",
-    engine: "6.6L Quad-Turbo V12 + Electric Boost",
-    power: "1,250 HP",
-    transmission: "7-Speed Paddle Shift",
+    price: 645000,
+    mileage: "620 km",
+    engine: "4.0L Twin-Turbo V8 Hybrid",
+    power: "986 HP",
+    transmission: "8-Speed F1 DCT",
     drivetrain: "All-Wheel Drive",
-    acceleration: "2.4s (0-100 km/h)",
-    exteriorColor: "Deep Crimson Pearl Metallic",
-    interiorColor: "Exposed Carbon / Black Alcantara",
-    badge: "Showcase Vehicle",
-    image: "images/hero_car.jpg",
-    vin: "AUR9901848X091824",
-    status: "Featured Showroom Centerpiece",
-    description: "Bespoke handcrafted limited production hypercar. Active aerodynamic downforce generates 880 kg at 250 km/h. Monocoque carbon safety tub with pushrod suspension."
+    acceleration: "2.5s (0-100 km/h)",
+    exteriorColor: "Rosso Corsa",
+    interiorColor: "Carbon Fiber Racing Seats",
+    badge: "Track Provenance",
+    image: "https://images.unsplash.com/photo-1592198084033-aade902d1aae?auto=format&fit=crop&w=1200&q=80",
+    vin: "ZFF95NLA0R0301001",
+    status: "Monaco Collection",
+    location: "Monaco",
+    description: "Finished in Rosso Corsa with carbon fiber racing seats, Fiorano track package, and full Ferrari factory warranty."
+  },
+  {
+    id: "rolls-royce-spectre-bespoke-2025",
+    make: "Rolls-Royce",
+    model: "Spectre Bespoke",
+    year: 2025,
+    category: "ultraluxury",
+    price: 495000,
+    mileage: "180 km",
+    engine: "Dual-Motor All-Electric",
+    power: "577 HP",
+    transmission: "Single-Speed Direct Drive",
+    drivetrain: "All-Wheel Drive",
+    acceleration: "4.4s (0-100 km/h)",
+    exteriorColor: "Black Diamond over Silver",
+    interiorColor: "Grace White Bespoke Leather",
+    badge: "Bespoke Commission",
+    image: "https://images.unsplash.com/photo-1631295868223-63265b40d9e4?auto=format&fit=crop&w=1200&q=80",
+    vin: "SCAZC4P0XSCH20001",
+    status: "London Private Allocation",
+    location: "London, UK",
+    description: "Two-tone Black Diamond over Silver aero finish, Starlight Doors, Illuminated Grille, and Grace White leather cabin."
+  },
+  {
+    id: "porsche-gt3-rs-992-2024",
+    make: "Porsche",
+    model: "911 GT3 RS (992)",
+    year: 2024,
+    category: "supercars",
+    price: 389000,
+    mileage: "1,150 km",
+    engine: "4.0L Naturally Aspirated Flat-6",
+    power: "518 HP",
+    transmission: "7-Speed PDK",
+    drivetrain: "Rear-Wheel Drive",
+    acceleration: "3.2s (0-100 km/h)",
+    exteriorColor: "Weissach Grey",
+    interiorColor: "Black Leather / Race-Tex",
+    badge: "Weissach Package",
+    image: "https://images.unsplash.com/photo-1614162692292-7ac56d7f7f1e?auto=format&fit=crop&w=1200&q=80",
+    vin: "WP0AF2A9XRS992001",
+    status: "Geneva Collection",
+    location: "Geneva, Switzerland",
+    description: "Weissach Package, magnesium forged wheels, PCCB ceramic brakes, and front-axle lift system."
+  },
+  {
+    id: "lamborghini-revuelto-v12-2025",
+    make: "Lamborghini",
+    model: "Revuelto V12 Hybrid",
+    year: 2025,
+    category: "hypercars",
+    price: 780000,
+    mileage: "95 km",
+    engine: "6.5L Naturally Aspirated V12 Hybrid",
+    power: "1,001 HP",
+    transmission: "8-Speed Dual-Clutch",
+    drivetrain: "All-Wheel Drive",
+    acceleration: "2.5s (0-100 km/h)",
+    exteriorColor: "Verde Scandal",
+    interiorColor: "Nero / Verde Alcantara",
+    badge: "Delivery Miles",
+    image: "https://images.unsplash.com/photo-1544636331-e26879cd4d9b?auto=format&fit=crop&w=1200&q=80",
+    vin: "ZHWUD1ZF7SLA10001",
+    status: "Dubai Private Allocation",
+    location: "Dubai, UAE",
+    description: "Delivery-mileage flagship V12 HPEV finished in Verde Scandal with full exterior carbon package."
+  },
+  {
+    id: "bugatti-chiron-pur-sport-2022",
+    make: "Bugatti",
+    model: "Chiron Pur Sport",
+    year: 2022,
+    category: "hypercars",
+    price: 3950000,
+    mileage: "1,900 km",
+    engine: "8.0L Quad-Turbo W16",
+    power: "1,479 HP",
+    transmission: "7-Speed DSG",
+    drivetrain: "All-Wheel Drive",
+    acceleration: "2.3s (0-100 km/h)",
+    exteriorColor: "Blue-Tinted Exposed Carbon",
+    interiorColor: "Beluga Black / French Racing Blue",
+    badge: "1 of 60",
+    image: "https://images.unsplash.com/photo-1600712242805-5f78671b24da?auto=format&fit=crop&w=1200&q=80",
+    vin: "VF9SP3V3XNM795001",
+    status: "Miami Ultra-Exotic Collection",
+    location: "Miami, USA",
+    description: "One of 60 examples produced worldwide. Exposed blue-tinted carbon fiber body with Bugatti certified service history."
+  },
+  {
+    id: "ferrari-roma-spider-2024",
+    make: "Ferrari",
+    model: "Roma Spider",
+    year: 2024,
+    category: "grandtourers",
+    price: 315000,
+    mileage: "840 km",
+    engine: "3.9L Twin-Turbo V8",
+    power: "612 HP",
+    transmission: "8-Speed F1 DCT",
+    drivetrain: "Rear-Wheel Drive",
+    acceleration: "3.4s (0-100 km/h)",
+    exteriorColor: "Grigio Titanio Metallic",
+    interiorColor: "Cuoio Heritage Leather",
+    badge: "Open-Top Grand Tourer",
+    image: "https://images.unsplash.com/photo-1583121274602-3e2820c69888?auto=format&fit=crop&w=1200&q=80",
+    vin: "ZFF98RNA0R0302001",
+    status: "Milan Collection",
+    location: "Milan, Italy",
+    description: "Grigio Titanio metallic over Cuoio heritage leather with tailored fabric soft-top and passenger display."
   }
 ];
 
@@ -238,7 +349,9 @@ class MarketplaceManager {
     return this.vehicles.filter(car => {
       // Category filter
       if (this.currentCategory !== "all" && car.category !== this.currentCategory) {
-        return false;
+        const combinedSupercar = this.currentCategory === "supercars" && car.category === "hypercars";
+        const combinedGrandTourer = this.currentCategory === "coupes" && car.category === "grandtourers";
+        if (!combinedSupercar && !combinedGrandTourer) return false;
       }
       // Make filter
       if (this.selectedMake !== "all" && car.make !== this.selectedMake) {
@@ -246,7 +359,7 @@ class MarketplaceManager {
       }
       // Search term
       if (this.searchQuery) {
-        const fullString = `${car.year} ${car.make} ${car.model} ${car.engine} ${car.exteriorColor}`.toLowerCase();
+        const fullString = `${car.year} ${car.make} ${car.model} ${car.engine} ${car.exteriorColor} ${car.location || ""}`.toLowerCase();
         if (!fullString.includes(this.searchQuery)) {
           return false;
         }
@@ -309,7 +422,7 @@ class MarketplaceManager {
           <div class="car-card-body">
             <div class="car-meta-top">
               <span class="car-year-make">${car.year} • ${car.make}</span>
-              <span class="car-mileage-tag">${car.mileage}</span>
+              <span class="car-mileage-tag">${car.location ? car.location + " • " : ""}${car.mileage}</span>
             </div>
 
             <h3 class="car-title">${car.model}</h3>

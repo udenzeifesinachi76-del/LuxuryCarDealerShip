@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1360" height="768" viewBox="0 0 1360 768">
+  <defs>
+    <linearGradient id="plaque" x2="0" y2="1">
+      <stop stop-color="#111820" />
+      <stop offset="1" stop-color="#05080b" />
+    </linearGradient>
+    <filter id="soft-shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="3" />
+      <feOffset dy="2" />
+      <feComponentTransfer><feFuncA type="linear" slope=".45" /></feComponentTransfer>
+      <feMerge><feMergeNode /><feMergeNode in="SourceGraphic" /></feMerge>
+    </filter>
+  </defs>
+  <g filter="url(#soft-shadow)" font-family="Georgia, serif" text-anchor="middle">
+    <rect x="0" y="194" width="132" height="94" fill="#111316" fill-opacity=".96" />
+    <rect x="1102" y="106" width="248" height="88" rx="3" fill="url(#plaque)" stroke="#b8995a" stroke-width="1.5" />
+    <path d="M1114 117h224M1114 183h224" stroke="#b8995a" stroke-opacity=".42" />
+    <text x="1170" y="151" fill="#e1c47b" font-size="24" letter-spacing="4">MOGULS</text>
+    <rect x="1233" y="134" width="103" height="25" rx="2" fill="none" stroke="#b8995a" stroke-opacity=".8" />
+    <text x="1284" y="151" fill="#f3eee1" font-family="Arial, sans-serif" font-size="8" font-weight="700" letter-spacing=".8">[EXOTIC]</text>
+    <text x="1226" y="170" fill="#f3eee1" font-family="Arial, sans-serif" font-size="8" letter-spacing="2">LUXURY CAR LIMITED</text>
+    <rect x="410" y="481" width="82" height="28" rx="2" fill="#10151b" stroke="#b8995a" stroke-width="1" />
+    <text x="451" y="499" fill="#e1c47b" font-size="8" letter-spacing="1.2">MOGULS</text>
+  </g>
+  <rect x="0" y="548" width="136" height="43" fill="#101315" fill-opacity=".72" />
+  <text x="68" y="575" fill="#c9ad72" fill-opacity=".54" font-family="Georgia, serif" font-size="12" letter-spacing="2" text-anchor="middle" transform="rotate(180 68 570)">MOGULS</text>
+</svg>

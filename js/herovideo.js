@@ -1,7 +1,7 @@
 /**
- * ABCD CARS - HERO CINEMATIC VIDEO CONTROLLER
+ * Moguls Luxury Car Limited - HERO CINEMATIC VIDEO CONTROLLER
  * Smooth autoplaying video background (Clean luxury presentation without cursor scrub)
- * Designed & Developed for ABCD Car by RightClicks.lk
+ * Designed & Developed for Moguls Luxury Car Limited by RightClicks.lk
  */
 
 class HeroCinemaVideo {

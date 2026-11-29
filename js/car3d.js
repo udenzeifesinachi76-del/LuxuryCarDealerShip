@@ -1,7 +1,7 @@
 /**
- * ABCD CARS - 3D INTERACTIVE CAR STUDIO (THREE.JS)
+ * Moguls Luxury Car Limited - 3D INTERACTIVE CAR STUDIO (THREE.JS)
  * Cursor-controlled multi-angle vehicle rotation & studio customizer
- * Designed & Developed for ABCD Car by RightClicks.lk
+ * Designed & Developed for Moguls Luxury Car Limited by RightClicks.lk
  */
 
 class Car3DViewer {

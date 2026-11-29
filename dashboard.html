@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8f8f7" />
+  <meta name="description" content="Your private Moguls Luxury Car Limited client dashboard." />
+  <title>Private Client Dashboard | Moguls Luxury Car Limited</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=moguls-nav" />
+</head>
+<body class="client-dashboard-page">
+  <header class="portal-header">
+    <a href="index.html" class="brand-logo" aria-label="Moguls Luxury Car Limited home">
+      <span class="brand-wordmark">MOGULS <span class="brand-exotic">[EXOTIC]</span></span>
+      <span class="brand-descriptor">LUXURY CAR LIMITED</span>
+    </a>
+    <div class="portal-header-actions">
+      <span class="portal-user-email" id="portal-user-email">Private client</span>
+      <button class="portal-signout" id="portal-signout" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <div class="portal-loading" id="portal-loading" role="status">Opening your private client space…</div>
+  <div class="portal-access-notice" id="portal-access-notice" role="alert" hidden>
+    <h1>Client access unavailable</h1>
+    <p id="portal-access-message"></p>
+    <a href="login.html" class="portal-button">Return to sign in</a>
+  </div>
+
+  <div class="portal-layout" id="portal-workspace" hidden>
+    <aside class="portal-sidebar">
+      <p class="portal-sidebar-label">PRIVATE CLIENT</p>
+      <nav class="portal-tabs" role="tablist" aria-label="Client dashboard sections" aria-orientation="vertical">
+        <button class="portal-tab active" id="tab-overview" type="button" role="tab" aria-selected="true" aria-controls="panel-overview" data-panel="overview">
+          <span class="portal-tab-icon">01</span>Overview
+        </button>
+        <button class="portal-tab" id="tab-saved" type="button" role="tab" aria-selected="false" aria-controls="panel-saved" data-panel="saved">
+          <span class="portal-tab-icon">02</span>Saved vehicles
+        </button>
+        <button class="portal-tab" id="tab-requests" type="button" role="tab" aria-selected="false" aria-controls="panel-requests" data-panel="requests">
+          <span class="portal-tab-icon">03</span>Viewing &amp; sourcing
+        </button>
+        <button class="portal-tab" id="tab-profile" type="button" role="tab" aria-selected="false" aria-controls="panel-profile" data-panel="profile">
+          <span class="portal-tab-icon">04</span>My profile
+        </button>
+      </nav>
+      <div class="portal-sidebar-footer">
+        <span>PERSONAL SERVICE</span>
+        <a href="mailto:alexanderahmed1255@gmail.com">Contact your Moguls team</a>
+      </div>
+    </aside>
+
+    <main class="portal-main">
+      <div class="portal-notice" id="portal-notice" role="status" aria-live="polite"></div>
+
+      <section class="portal-panel active" id="panel-overview" role="tabpanel" aria-labelledby="tab-overview">
+        <div class="portal-welcome">
+          <div>
+            <p class="portal-eyebrow">YOUR PRIVATE CLIENT SPACE</p>
+            <h1>Welcome, <span id="client-greeting">Client</span></h1>
+            <p>Your saved collection, personal details, and requests in one discreet place.</p>
+          </div>
+          <a href="marketplace.html" class="portal-button">Explore vehicles</a>
+        </div>
+
+        <div class="portal-stat-grid">
+          <article class="portal-stat-card"><span>SAVED VEHICLES</span><strong id="saved-count">0</strong><small>Curated for you</small></article>
+          <article class="portal-stat-card"><span>REQUESTS FILED</span><strong id="request-count">0</strong><small>Team updates appear in your history</small></article>
+          <article class="portal-stat-card"><span>VIEWING REQUESTS</span><strong id="viewing-count">0</strong><small>Dates are not confirmed until agreed</small></article>
+        </div>
+
+        <div class="portal-content-grid">
+          <section class="portal-card">
+            <div class="portal-card-heading"><div><p class="portal-eyebrow">YOUR GARAGE</p><h2>Saved vehicles</h2></div><button class="portal-inline-link" type="button" data-open-panel="saved">View all</button></div>
+            <div class="portal-preview-list" id="overview-saved-list"></div>
+          </section>
+          <section class="portal-card">
+            <div class="portal-card-heading"><div><p class="portal-eyebrow">PRIVATE CLIENT DESK</p><h2>Recent requests</h2></div><button class="portal-inline-link" type="button" data-open-panel="requests">View all</button></div>
+            <div class="portal-preview-list" id="overview-request-list"></div>
+          </section>
+        </div>
+
+        <div class="portal-note-card">
+          <span class="portal-note-mark">M</span>
+          <div><strong>Need a particular specification?</strong><p>Send a private sourcing request and tell us what you are looking for.</p></div>
+          <button type="button" class="portal-inline-link" data-open-panel="requests">Make a request</button>
+        </div>
+      </section>
+
+      <section class="portal-panel" id="panel-saved" role="tabpanel" aria-labelledby="tab-saved" hidden>
+        <div class="portal-page-heading"><p class="portal-eyebrow">YOUR GARAGE</p><h1>Saved vehicles</h1><p>Keep the cars you are considering close at hand.</p></div>
+        <div class="portal-collection-tools">
+          <label for="saved-search">Search your shortlist<input id="saved-search" type="search" placeholder="Search make, model, or category" /></label>
+          <label for="saved-sort">Sort by
+            <select id="saved-sort">
+              <option value="recent">Recently saved</option>
+              <option value="price-low">Price: low to high</option>
+              <option value="price-high">Price: high to low</option>
+              <option value="name">Name: A to Z</option>
+            </select>
+          </label>
+          <p class="portal-shortlist-summary"><span id="saved-result-count">0 vehicles</span><strong id="saved-total-value">List prices: —</strong></p>
+        </div>
+        <div class="portal-compare-toolbar">
+          <span>Side-by-side comparison <strong id="compare-count">0</strong><span> / 3 selected</span></span>
+          <button type="button" class="portal-inline-link" id="clear-compare" disabled>Clear comparison</button>
+        </div>
+        <section class="portal-compare-panel" id="compare-panel" aria-live="polite" hidden>
+          <h2>Compare your shortlist</h2>
+          <div id="compare-content"></div>
+        </section>
+        <div class="portal-vehicle-grid" id="saved-vehicle-grid"></div>
+        <div class="portal-empty-state" id="saved-empty" hidden><span>✦</span><h2>Your private shortlist starts here.</h2><p>Save vehicles from the marketplace and they will appear here.</p><a href="marketplace.html" class="portal-button">Explore the collection</a></div>
+        <div class="portal-empty-state" id="saved-filter-empty" hidden><span>⌕</span><h2>No matches in your shortlist.</h2><p>Try a different search or clear the search field.</p><button type="button" class="portal-inline-link" id="clear-saved-search">Clear search</button></div>
+      </section>
+
+      <section class="portal-panel" id="panel-requests" role="tabpanel" aria-labelledby="tab-requests" hidden>
+        <div class="portal-page-heading"><p class="portal-eyebrow">PRIVATE CLIENT DESK</p><h1>Viewing &amp; sourcing</h1><p>Request a private viewing or tell us what you would like us to source.</p></div>
+        <div class="portal-request-layout">
+          <form class="portal-card portal-request-form" id="client-request-form">
+            <h2>Start a request</h2>
+            <p id="request-guidance">Your preferred viewing date is a request only; it is not confirmed until arranged with our team.</p>
+            <label for="request-type">Request type</label>
+            <select id="request-type" name="type" required>
+              <option value="viewing">Private viewing</option>
+              <option value="sourcing">Vehicle sourcing</option>
+            </select>
+            <label for="request-saved-vehicle">Choose from saved vehicles <span>(optional)</span></label>
+            <select id="request-saved-vehicle">
+              <option value="">Enter a vehicle or specification</option>
+            </select>
+            <label for="request-vehicle">Vehicle or specification</label>
+            <input id="request-vehicle" name="vehicleTitle" maxlength="150" placeholder="e.g. 2025 Ferrari 12Cilindri" required />
+            <div id="request-date-field">
+              <label for="request-date">Preferred date <span>(optional)</span></label>
+              <input id="request-date" name="preferredDate" type="date" />
+            </div>
+            <label for="request-message">A note for our team</label>
+            <textarea id="request-message" name="message" rows="4" maxlength="2000" placeholder="Share the details that matter to you." required></textarea>
+            <button type="submit" id="request-submit" class="portal-button">Save private request</button>
+          </form>
+          <div class="portal-card portal-request-history">
+            <div class="portal-card-heading"><div><p class="portal-eyebrow">YOUR ACTIVITY</p><h2>Request history</h2></div></div>
+            <div class="portal-request-tools">
+              <label for="request-search">Search requests<input id="request-search" type="search" placeholder="Search vehicle or message" /></label>
+              <label for="request-filter">Show
+                <select id="request-filter">
+                  <option value="all">All requests</option>
+                  <option value="viewing">Private viewings</option>
+                  <option value="sourcing">Vehicle sourcing</option>
+                </select>
+              </label>
+              <p id="request-results">0 requests</p>
+            </div>
+            <div class="portal-request-list" id="request-list"></div>
+            <div class="portal-empty-copy" id="request-empty" hidden>No private viewing or sourcing requests yet.</div>
+            <div class="portal-empty-copy" id="request-filter-empty" hidden>No requests match these filters.</div>
+            <div class="portal-followup" id="request-followup" hidden>
+              <p>Track team updates here. A viewing is confirmed only when a confirmed date, time, and time zone appear in its request details.</p>
+              <a id="request-email-link" href="mailto:alexanderahmed1255@gmail.com">Email Moguls about this request</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="portal-panel" id="panel-profile" role="tabpanel" aria-labelledby="tab-profile" hidden>
+        <div class="portal-page-heading"><p class="portal-eyebrow">YOUR DETAILS</p><h1>My profile</h1><p>Keep your contact details current for private client follow-up.</p></div>
+        <div class="portal-profile-layout">
+          <form class="portal-card portal-profile-form" id="client-profile-form">
+            <h2>Contact information</h2>
+            <label for="profile-email">Sign-in email</label>
+            <input id="profile-email" name="email" type="email" readonly />
+            <label for="profile-name">Full name</label>
+            <input id="profile-name" name="displayName" maxlength="80" autocomplete="name" placeholder="Your name" />
+            <label for="profile-phone">Phone / WhatsApp</label>
+            <input id="profile-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" placeholder="+46 ..." />
+            <label for="profile-region">Service region</label>
+            <select id="profile-region" name="serviceRegion">
+              <option value="Sweden">Sweden</option>
+              <option value="United States">United States</option>
+              <option value="Portugal">Portugal</option>
+              <option value="France">France</option>
+              <option value="Other">Other</option>
+            </select>
+            <label for="profile-contact-preference">Preferred follow-up method</label>
+            <select id="profile-contact-preference" name="preferredContact">
+              <option value="Email">Email</option>
+              <option value="WhatsApp">WhatsApp</option>
+              <option value="Phone">Phone call</option>
+            </select>
+            <p id="profile-status" class="portal-form-status" role="status" aria-live="polite"></p>
+            <button type="submit" class="portal-button">Save profile</button>
+          </form>
+          <section class="portal-card portal-account-security">
+            <p class="portal-eyebrow">ACCOUNT SECURITY</p>
+            <h2>Keep your account secure.</h2>
+            <p>Your sign-in is protected by Firebase Authentication. Password changes are handled through a secure reset link sent to your account email.</p>
+            <button type="button" id="profile-password-reset" class="portal-secondary-button">Send password reset link</button>
+            <p id="profile-security-status" class="portal-form-status" role="status" aria-live="polite"></p>
+            <div class="portal-data-export">
+              <h3>Your account data</h3>
+              <p>Download a copy of your profile, saved vehicles, and private requests.</p>
+              <button type="button" id="profile-export-data" class="portal-secondary-button" disabled>Download my data</button>
+              <p id="profile-export-status" class="portal-form-status" role="status" aria-live="polite"></p>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="js/dashboard.js"></script>
+</body>
+</html>

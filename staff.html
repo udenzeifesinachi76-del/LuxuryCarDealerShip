@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#f8f8f7" />
+  <meta name="description" content="Moguls private client request management." />
+  <title>Staff Request Desk | Moguls Luxury Car Limited</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=moguls-nav" />
+</head>
+<body class="client-dashboard-page staff-desk-page">
+  <header class="portal-header">
+    <a href="index.html" class="brand-logo" aria-label="Moguls Luxury Car Limited home">
+      <span class="brand-wordmark">MOGULS <span class="brand-exotic">[EXOTIC]</span></span>
+      <span class="brand-descriptor">LUXURY CAR LIMITED</span>
+    </a>
+    <div class="portal-header-actions">
+      <span class="portal-user-email" id="staff-user-email">Staff desk</span>
+      <button class="portal-signout" id="staff-signout" type="button" hidden>Sign out</button>
+    </div>
+  </header>
+
+  <main class="staff-main">
+    <div class="staff-loading" id="staff-loading" role="status">Connecting to the private request desk…</div>
+    <section class="staff-access-notice" id="staff-access-notice" role="alert" hidden>
+      <p class="portal-eyebrow">PRIVATE STAFF ACCESS</p>
+      <h1 id="staff-access-title">Request desk unavailable</h1>
+      <p id="staff-access-message"></p>
+      <a href="login.html?return=staff" class="portal-button" id="staff-login-link">Sign in</a>
+    </section>
+
+    <section id="staff-workspace" hidden>
+      <div class="portal-notice" id="staff-notice" role="status" aria-live="polite"></div>
+      <div class="portal-welcome staff-welcome">
+        <div>
+          <p class="portal-eyebrow">MOGULS PRIVATE CLIENT DESK</p>
+          <h1>Request management</h1>
+          <p>New client inquiries appear live. Coordinate follow-up and record confirmed appointments here.</p>
+        </div>
+        <a href="dashboard.html" class="portal-button">Client dashboard</a>
+      </div>
+
+      <div class="portal-stat-grid staff-stat-grid">
+        <article class="portal-stat-card"><span>ALL REQUESTS</span><strong id="staff-total-count">0</strong><small>Across all client accounts</small></article>
+        <article class="portal-stat-card"><span>NEEDS FOLLOW-UP</span><strong id="staff-pending-count">0</strong><small>Submitted or contacted</small></article>
+        <article class="portal-stat-card"><span>CONFIRMED VIEWINGS</span><strong id="staff-confirmed-count">0</strong><small>Appointment date and time set</small></article>
+      </div>
+
+      <section class="portal-card staff-inbox">
+        <div class="portal-card-heading">
+          <div><p class="portal-eyebrow">LIVE INBOX</p><h2>Client requests</h2></div>
+          <span id="staff-results-count" class="staff-results-count">Loading…</span>
+        </div>
+        <div class="staff-tools">
+          <label for="staff-search">Search requests<input id="staff-search" type="search" placeholder="Client, vehicle, email, or message" /></label>
+          <label for="staff-filter">Filter by status
+            <select id="staff-filter">
+              <option value="all">All requests</option>
+              <option value="submitted">Needs review</option>
+              <option value="contacted">Contacted</option>
+              <option value="confirmed">Confirmed</option>
+              <option value="declined">Closed</option>
+              <option value="completed">Completed</option>
+            </select>
+          </label>
+        </div>
+        <div class="staff-request-list" id="staff-request-list"></div>
+        <p class="portal-empty-copy staff-empty" id="staff-empty" hidden>No client requests yet.</p>
+        <p class="portal-empty-copy staff-empty" id="staff-filter-empty" hidden>No requests match this search or status.</p>
+      </section>
+    </section>
+  </main>
+
+  <script type="module" src="js/staff.js"></script>
+</body>
+</html>
