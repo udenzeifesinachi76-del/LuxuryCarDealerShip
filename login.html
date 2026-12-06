@@ -9,7 +9,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=moguls-nav" />
+  <link rel="stylesheet" href="styles.css?v=email-verification-1" />
 </head>
 <body class="auth-page">
   <header class="auth-header">
@@ -59,6 +59,8 @@
 
           <div class="auth-divider"><span>OR CONTINUE WITH EMAIL</span></div>
 
+          <p class="auth-status" id="auth-status" role="status" aria-live="polite"></p>
+
           <form id="login-form" novalidate>
             <label for="login-email">Email address</label>
             <input id="login-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required />
@@ -72,9 +74,16 @@
               <button id="password-toggle" class="auth-password-toggle" type="button" aria-label="Show password" aria-controls="login-password" aria-pressed="false">Show</button>
             </div>
 
-            <p class="auth-status" id="auth-status" role="status" aria-live="polite"></p>
             <button class="auth-submit-button" id="login-submit" type="submit">Sign In Securely</button>
           </form>
+
+          <section class="auth-verification-panel" id="verification-panel" aria-live="polite" hidden>
+            <h3>Verify your email</h3>
+            <p>Your email address is not verified yet. Open the verification link we emailed you, then return here and check your status. If it is missing, request a new link below.</p>
+            <button class="auth-submit-button" id="check-verification" type="button">I've verified my email</button>
+            <button class="auth-text-button" id="resend-verification" type="button">Resend verification email</button>
+            <button class="auth-text-button" id="verification-signout" type="button">Sign out</button>
+          </section>
 
           <button class="auth-mode-toggle" id="mode-toggle" type="button">New to Moguls? Create an account</button>
           <p class="auth-legal">By continuing, you agree to use this account for your personal Moguls client activity.</p>
@@ -89,6 +98,6 @@
     <a href="contact.html">Need assistance? Contact our team</a>
   </footer>
 
-  <script type="module" src="js/login.js"></script>
+  <script type="module" src="js/login.js?v=email-verification-1"></script>
 </body>
 </html>

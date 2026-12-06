@@ -2,7 +2,9 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
     function ownsAccount(userId) {
-      return request.auth != null && request.auth.uid == userId;
+      return request.auth != null
+        && request.auth.uid == userId
+        && request.auth.token.email_verified == true;
     }
 
     function isVerifiedStaff() {
@@ -12,7 +14,7 @@ service cloud.firestore {
     }
 
     function validPhotoUrl(url) {
-      return url is string && url.size() <= 2048 && url.startsWith('https://');
+      return url is string && url.size() <= 2048 && url.matches('^https://.*$');
     }
 
     function validPhotoUrls(urls) {

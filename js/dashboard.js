@@ -736,6 +736,10 @@ if (!isFirebaseConfigured) {
         window.location.replace("login.html");
         return;
       }
+      if (!user.emailVerified) {
+        window.location.replace("login.html?verify=required");
+        return;
+      }
       currentUser = user;
       document.getElementById("portal-user-email").textContent = user.email || user.displayName || "Private client";
       loading.hidden = true;

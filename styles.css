@@ -2858,6 +2858,43 @@ body {
   color: #356a4a;
 }
 
+.auth-verification-panel {
+  display: grid;
+  gap: 12px;
+  margin-top: 18px;
+  padding: 18px;
+  border: 1px solid #e6dfd0;
+  background: #fbfaf7;
+}
+
+.auth-verification-panel[hidden] {
+  display: none;
+}
+
+.auth-verification-panel h3,
+.auth-verification-panel p {
+  margin: 0;
+}
+
+.auth-verification-panel h3 {
+  color: #25241f;
+  font: 600 1rem var(--serif);
+}
+
+.auth-verification-panel p {
+  color: #68675f;
+  font-size: .72rem;
+  line-height: 1.6;
+}
+
+.auth-verification-panel .auth-submit-button {
+  margin-top: 0;
+}
+
+.auth-verification-panel .auth-text-button {
+  justify-self: center;
+}
+
 .auth-submit-button {
   width: 100%;
   min-height: 49px;

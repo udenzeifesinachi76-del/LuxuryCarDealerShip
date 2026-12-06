@@ -10,6 +10,11 @@ const resetButton = document.getElementById("password-reset");
 const modeToggle = document.getElementById("mode-toggle");
 const setupNotice = document.getElementById("auth-setup-notice");
 const authStatus = document.getElementById("auth-status");
+const verificationPanel = document.getElementById("verification-panel");
+const checkVerificationButton = document.getElementById("check-verification");
+const resendVerificationButton = document.getElementById("resend-verification");
+const verificationSignoutButton = document.getElementById("verification-signout");
+const authDivider = document.querySelector(".auth-divider");
 const errorMessages = {
   "auth/invalid-credential": "That email and password combination was not recognized.",
   "auth/invalid-email": "Enter a valid email address.",
@@ -21,11 +26,13 @@ const errorMessages = {
   "auth/unauthorized-domain": "This website domain is not authorized in the Firebase project settings.",
   "auth/network-request-failed": "A network error interrupted sign-in. Check your connection and try again.",
   "auth/operation-not-allowed": "This sign-in method is not enabled in Firebase Authentication settings.",
-  "auth/too-many-requests": "Too many attempts were made. Wait a little and try again."
+  "auth/too-many-requests": "Too many attempts were made. Wait a little and try again.",
+  "auth/unauthorized-continue-uri": "This website address is not authorized for verification links. Contact Moguls support."
 };
 
 let auth = null;
 let authSdk = null;
+let currentUser = null;
 let mode = "signin";
 let busy = false;
 
@@ -53,7 +60,16 @@ function unavailableMessage() {
 
 function setBusy(nextBusy) {
   busy = nextBusy;
-  [submitButton, googleButton, resetButton, modeToggle, passwordToggle].forEach((button) => {
+  [
+    submitButton,
+    googleButton,
+    resetButton,
+    modeToggle,
+    passwordToggle,
+    checkVerificationButton,
+    resendVerificationButton,
+    verificationSignoutButton
+  ].forEach((button) => {
     button.disabled = busy;
   });
   submitButton.textContent = busy
@@ -61,8 +77,29 @@ function setBusy(nextBusy) {
     : mode === "signin" ? "Sign In Securely" : "Create Account";
 }
 
+function showVerificationPrompt(user) {
+  currentUser = user;
+  verificationPanel.hidden = false;
+  form.hidden = true;
+  googleButton.hidden = true;
+  authDivider.hidden = true;
+  modeToggle.hidden = true;
+  resetButton.hidden = true;
+  showStatus(authStatus, `${user.email || "This account"} is not verified yet. Use the link in your email or request a new one below.`);
+}
+
+function showLoginForm() {
+  verificationPanel.hidden = true;
+  form.hidden = false;
+  googleButton.hidden = false;
+  authDivider.hidden = false;
+  modeToggle.hidden = false;
+  resetButton.hidden = mode === "signup";
+}
+
 function updateMode(nextMode) {
   mode = nextMode;
+  showLoginForm();
   const creatingAccount = mode === "signup";
   document.getElementById("auth-title").textContent = creatingAccount ? "Create your account" : "Welcome back";
   document.getElementById("auth-intro").textContent = creatingAccount
@@ -108,15 +145,60 @@ form.addEventListener("submit", (event) => {
   const email = emailInput.value.trim();
   const password = passwordInput.value;
 
-  runAuthAction(() => mode === "signin"
-    ? authSdk.signInWithEmailAndPassword(auth, email, password)
-    : authSdk.createUserWithEmailAndPassword(auth, email, password));
+  if (mode === "signin") {
+    runAuthAction(() => authSdk.signInWithEmailAndPassword(auth, email, password));
+    return;
+  }
+
+  runAuthAction(async () => {
+    const credential = await authSdk.createUserWithEmailAndPassword(auth, email, password);
+    currentUser = credential.user;
+    await authSdk.sendEmailVerification(credential.user, {
+      url: `${window.location.origin}/login.html?verified=1`,
+      handleCodeInApp: false
+    });
+    showVerificationPrompt(credential.user);
+    showStatus(authStatus, `A verification link was sent to ${credential.user.email || email}. Check your inbox and spam folder.`, "success");
+  });
 });
 
 googleButton.addEventListener("click", () => {
   runAuthAction(() => {
     const provider = new authSdk.GoogleAuthProvider();
     return authSdk.signInWithPopup(auth, provider);
+  });
+});
+
+resendVerificationButton.addEventListener("click", () => {
+  if (!currentUser) return;
+  runAuthAction(
+    () => authSdk.sendEmailVerification(currentUser, {
+      url: `${window.location.origin}/login.html?verified=1`,
+      handleCodeInApp: false
+    }),
+    authStatus,
+    "A new verification link has been sent. Check your inbox and spam folder."
+  );
+});
+
+checkVerificationButton.addEventListener("click", async () => {
+  if (!currentUser) return;
+  await runAuthAction(async () => {
+    await authSdk.reload(currentUser);
+    if (!currentUser.emailVerified) {
+      showStatus(authStatus, "Your email is not verified yet. Open the link in your email, then check again.", "error");
+      return;
+    }
+    window.location.replace(postAuthPath());
+  });
+});
+
+verificationSignoutButton.addEventListener("click", () => {
+  runAuthAction(async () => {
+    await authSdk.signOut(auth);
+    currentUser = null;
+    showLoginForm();
+    showStatus(authStatus, "You have been signed out.");
   });
 });
 
@@ -151,8 +233,18 @@ if (!isFirebaseConfigured) {
   try {
     ({ auth, authSdk } = await getFirebaseServices());
     authSdk.onAuthStateChanged(auth, (user) => {
+      currentUser = user;
       if (user) {
+        if (!user.emailVerified) {
+          showVerificationPrompt(user);
+          return;
+        }
         window.location.replace(postAuthPath());
+        return;
+      }
+      showLoginForm();
+      if (new URLSearchParams(window.location.search).has("verified")) {
+        showStatus(authStatus, "Email verified. Sign in to continue.", "success");
       }
     }, (error) => {
       showStatus(authStatus, authErrorMessage(error), "error");
