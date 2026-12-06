@@ -77,6 +77,9 @@
         <div class="filter-group"><label for="categoryFilter" data-i18n="filter.category">Category</label><select id="categoryFilter">
           <option value="all" data-i18n="filter.allCategories">All Categories</option><option value="Hypercar" data-i18n="filter.hypercar">Hypercar</option><option value="Supercar" data-i18n="filter.supercar">Supercar</option><option value="Grand Tourer" data-i18n="filter.grandTourer">Grand Tourer</option><option value="Ultra-Luxury" data-i18n="filter.ultraLuxury">Ultra-Luxury</option><option value="SUV" data-i18n="filter.suv">SUV</option><option value="Coupe" data-i18n="filter.coupe">Coupe</option>
         </select></div>
+        <div class="filter-group"><label for="currencyFilter" data-i18n="filter.currency">Currency</label><select id="currencyFilter">
+          <option value="all" data-i18n="filter.allCurrencies">All currencies</option><option value="USD">USD</option><option value="EUR">EUR</option><option value="GBP">GBP</option><option value="SEK">SEK</option>
+        </select></div>
         <div class="filter-group"><label for="priceFilter" data-i18n="filter.maxPrice">Max Price</label><select id="priceFilter">
           <option value="all" data-i18n="filter.noLimit">No Limit</option><option value="400000" data-i18n="filter.up400">Up to $400,000</option><option value="1000000" data-i18n="filter.up1m">Up to $1,000,000</option><option value="5000000" data-i18n="filter.up5m">Up to $5,000,000</option>
         </select></div>
@@ -86,7 +89,7 @@
       </div>
     </section>
     <section class="container listings-wrapper marketplace-listings">
-      <div class="results-meta"><span id="listingCount">Showing 0 vehicles</span><span id="save-car-notice" class="save-car-notice" role="status" aria-live="polite"></span></div>
+      <div class="results-meta"><span id="listingCount">Showing 0 vehicles</span><span id="save-car-notice" class="save-car-notice" role="status" aria-live="polite"></span><span id="inventory-feed-notice" role="status" aria-live="polite" hidden></span></div>
       <div id="carGrid" class="car-grid"></div>
     </section>
     <section class="concierge-banner"><div class="container concierge-inner">
@@ -106,8 +109,9 @@
     <div class="modal-backdrop" onclick="closeModal()"></div>
     <div class="modal-card"><button class="modal-close" onclick="closeModal()" aria-label="Close">&times;</button><div id="modalBody" class="modal-body"></div></div>
   </div>
-  <script src="js/i18n.js?v=nav-signin-label"></script>
-  <script src="app.js"></script>
+  <script src="js/i18n.js?v=approved-inventory-1"></script>
+  <script src="app.js?v=approved-inventory-1"></script>
+  <script type="module" src="js/public-inventory.js?v=approved-inventory-1"></script>
   <script type="module" src="js/marketplace-saves.js"></script>
   <script src="js/main.js"></script>
 </body>

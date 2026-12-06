@@ -1,5 +1,18 @@
 {
   "firestore": {
     "rules": "firestore.rules"
+  },
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      "firestore.rules",
+      "hero_api.json",
+      "desktop_1366_633_left_aligned.png",
+      "iauto_card.jpg",
+      "**/*.py",
+      "**/.*",
+      "**/node_modules/**"
+    ]
   }
 }

@@ -282,6 +282,28 @@
   color: #8d7440;
 }
 
+.seller-submission-status {
+  min-height: 1.5em;
+  margin-top: 16px;
+  color: #666;
+}
+
+.seller-submission-status[data-kind="success"] {
+  color: #28643c;
+}
+
+.seller-submission-status[data-kind="error"] {
+  color: #a53131;
+}
+
+.seller-honeypot {
+  position: absolute;
+  left: -10000px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
 .shared-nav .site-header .nav-offer {
   min-height: 36px;
   display: inline-flex;

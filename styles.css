@@ -495,7 +495,7 @@ body {
 
 .filter-bar {
   display: grid;
-  grid-template-columns: repeat(4, minmax(180px, 1fr));
+  grid-template-columns: repeat(5, minmax(150px, 1fr));
   gap: 16px;
 }
 
@@ -779,6 +779,25 @@ body {
   color: var(--muted);
   font-size: 0.86rem;
   line-height: 1.6;
+}
+
+.home-sell-form-wrap > .sell-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.inventory-empty-state {
+  grid-column: 1 / -1;
+  padding: 48px 20px;
+  color: var(--muted);
+  text-align: center;
+}
+
+.inventory-empty-state a {
+  color: #8d7440;
+  text-underline-offset: 3px;
 }
 
 .home-sell-form {
@@ -4159,6 +4178,53 @@ body {
 }
 
 .staff-contact-actions span {
+  color: #89877f;
+  font-size: .66rem;
+}
+
+.staff-seller-guidance {
+  margin: 0 0 18px;
+  color: #77766f;
+  font-size: .72rem;
+  line-height: 1.6;
+}
+
+.staff-seller-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+  padding-top: 16px;
+  border-top: 1px solid #efede8;
+}
+
+.staff-seller-action {
+  min-height: 38px;
+  padding: 8px 14px;
+  border: 1px solid #d9d6cf;
+  background: #fff;
+  color: #333;
+  font: 600 .68rem var(--sans);
+  cursor: pointer;
+}
+
+.staff-seller-action:hover:not(:disabled) {
+  border-color: #a98b50;
+  color: #70572e;
+}
+
+.staff-seller-action.danger {
+  border-color: #e0c3bf;
+  color: #9c3530;
+}
+
+.staff-seller-actions button:disabled {
+  cursor: wait;
+  opacity: .6;
+}
+
+.staff-seller-actions span {
+  align-self: center;
   color: #89877f;
   font-size: .66rem;
 }

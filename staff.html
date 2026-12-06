@@ -47,6 +47,7 @@
         <article class="portal-stat-card"><span>ALL REQUESTS</span><strong id="staff-total-count">0</strong><small>Across all client accounts</small></article>
         <article class="portal-stat-card"><span>NEEDS FOLLOW-UP</span><strong id="staff-pending-count">0</strong><small>Submitted or contacted</small></article>
         <article class="portal-stat-card"><span>CONFIRMED VIEWINGS</span><strong id="staff-confirmed-count">0</strong><small>Appointment date and time set</small></article>
+        <article class="portal-stat-card"><span>SELLER SUBMISSIONS</span><strong id="staff-seller-count">0</strong><small>Private; not public until approved</small></article>
       </div>
 
       <section class="portal-card staff-inbox">
@@ -70,6 +71,19 @@
         <div class="staff-request-list" id="staff-request-list"></div>
         <p class="portal-empty-copy staff-empty" id="staff-empty" hidden>No client requests yet.</p>
         <p class="portal-empty-copy staff-empty" id="staff-filter-empty" hidden>No requests match this search or status.</p>
+      </section>
+
+      <section class="portal-card staff-inbox staff-seller-inbox" aria-labelledby="staff-seller-heading">
+        <div class="portal-card-heading">
+          <div>
+            <p class="portal-eyebrow">PRIVATE SELLER INTAKE</p>
+            <h2 id="staff-seller-heading">Vehicle submissions</h2>
+          </div>
+          <span id="staff-seller-results-count" class="staff-results-count">Loading…</span>
+        </div>
+        <p class="staff-seller-guidance">Submissions stay private unless you verify the seller’s authority, photo rights, asking price, and current availability, then explicitly publish.</p>
+        <div class="staff-request-list" id="staff-seller-list"></div>
+        <p class="portal-empty-copy staff-empty" id="staff-seller-empty" hidden>No seller submissions yet.</p>
       </section>
     </section>
   </main>

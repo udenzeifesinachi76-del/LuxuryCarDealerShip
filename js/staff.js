@@ -14,6 +14,9 @@ const emptyState = document.getElementById("staff-empty");
 const filterEmptyState = document.getElementById("staff-filter-empty");
 const searchInput = document.getElementById("staff-search");
 const statusFilter = document.getElementById("staff-filter");
+const sellerList = document.getElementById("staff-seller-list");
+const sellerEmptyState = document.getElementById("staff-seller-empty");
+const sellerResultsCount = document.getElementById("staff-seller-results-count");
 
 let auth = null;
 let authSdk = null;
@@ -21,7 +24,9 @@ let db = null;
 let firestoreSdk = null;
 let currentUser = null;
 let requests = [];
+let sellerSubmissions = [];
 let stopWatchingRequests = null;
+let stopWatchingSellerSubmissions = null;
 
 function showNotice(message, kind = "info") {
   notice.textContent = message;
@@ -305,6 +310,202 @@ function makeRequestCard(request) {
   return card;
 }
 
+function sellerStatusLabel(status) {
+  return ({
+    submitted: "Needs review",
+    contacted: "Contacted",
+    published: "Published",
+    rejected: "Rejected",
+    sold: "Marked sold",
+    withdrawn: "Unpublished"
+  })[status] || "Needs review";
+}
+
+function sellerPrice(submission) {
+  try {
+    return new Intl.NumberFormat(undefined, {
+      style: "currency",
+      currency: submission.currency,
+      maximumFractionDigits: 0
+    }).format(submission.askingPrice);
+  } catch {
+    return `${submission.askingPrice} ${submission.currency}`;
+  }
+}
+
+function makeSellerSubmissionCard(submission) {
+  const card = document.createElement("article");
+  card.className = "staff-request-card";
+
+  const heading = document.createElement("div");
+  heading.className = "staff-request-heading";
+  const titleGroup = document.createElement("div");
+  const eyebrow = document.createElement("p");
+  eyebrow.className = "portal-eyebrow";
+  eyebrow.textContent = `${submission.transactionType === "consign" ? "Consignment interest" : "Sale interest"} · ${submission.category}`;
+  const title = document.createElement("h3");
+  title.textContent = `${submission.year} ${submission.make} ${submission.model}`;
+  titleGroup.append(eyebrow, title);
+  const status = document.createElement("span");
+  status.className = "portal-request-status";
+  status.dataset.status = submission.status || "submitted";
+  status.textContent = sellerStatusLabel(submission.status || "submitted");
+  heading.append(titleGroup, status);
+
+  const details = document.createElement("dl");
+  details.className = "staff-client-details";
+  [
+    ["Seller", submission.sellerName],
+    ["Email", submission.sellerEmail],
+    ["Phone", submission.sellerPhone],
+    ["Asking price", sellerPrice(submission)],
+    ["Mileage", `${Number(submission.mileage).toLocaleString()} km`],
+    ["Condition", submission.condition],
+    ["Location", submission.location],
+    ["Submitted", formatCreatedAt(submission.createdAt)],
+    ["Authorization", submission.authorization ? "Seller confirmed authority and photo permission" : "Not confirmed"]
+  ].forEach(([label, value]) => {
+    const group = document.createElement("div");
+    const term = document.createElement("dt");
+    term.textContent = label;
+    const description = document.createElement("dd");
+    description.textContent = value || "Not provided";
+    group.append(term, description);
+    details.append(group);
+  });
+
+  const description = document.createElement("p");
+  description.className = "staff-client-message";
+  description.textContent = submission.description || "No vehicle details provided.";
+
+  const photoLinks = document.createElement("div");
+  photoLinks.className = "staff-contact-actions";
+  (Array.isArray(submission.photoUrls) ? submission.photoUrls : []).forEach((photoUrl, index) => {
+    try {
+      const url = new URL(photoUrl);
+      if (url.protocol !== "https:") return;
+      const link = document.createElement("a");
+      link.href = url.href;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+      link.textContent = `Seller photo ${index + 1}`;
+      photoLinks.append(link);
+    } catch {
+      return;
+    }
+  });
+  if (!photoLinks.childElementCount) {
+    const noPhotos = document.createElement("span");
+    noPhotos.textContent = "No photo links supplied.";
+    photoLinks.append(noPhotos);
+  }
+
+  const actions = document.createElement("div");
+  actions.className = "staff-seller-actions";
+  const addAction = (label, nextStatus, className = "") => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = className || "portal-button";
+    button.textContent = label;
+    button.addEventListener("click", async () => {
+      if (nextStatus === "published" && !window.confirm(
+        "Before publishing, confirm you verified the seller's authority, photo rights, asking price, and that the vehicle is currently available."
+      )) return;
+      const buttons = [...actions.querySelectorAll("button")];
+      buttons.forEach((action) => { action.disabled = true; });
+      try {
+        await updateSellerSubmission(submission, nextStatus);
+        showNotice(
+          nextStatus === "published"
+            ? "Listing published to the public marketplace."
+            : nextStatus === "withdrawn"
+              ? "Listing removed from public inventory."
+              : nextStatus === "sold"
+                ? "Listing marked sold and removed from public inventory."
+                : `Seller submission marked ${sellerStatusLabel(nextStatus).toLowerCase()}.`,
+          "success"
+        );
+      } catch (error) {
+        showNotice(errorText(error), "error");
+        buttons.forEach((action) => { action.disabled = false; });
+      }
+    });
+    actions.append(button);
+  };
+
+  if (submission.status === "published") {
+    addAction("Mark sold", "sold", "staff-seller-action");
+    addAction("Unpublish", "withdrawn", "staff-seller-action secondary");
+  } else if (submission.status === "sold") {
+    const closed = document.createElement("span");
+    closed.textContent = "This listing is marked sold.";
+    actions.append(closed);
+  } else if (submission.status === "withdrawn") {
+    const closed = document.createElement("span");
+    closed.textContent = "This listing is unpublished.";
+    actions.append(closed);
+  } else if (submission.status === "rejected") {
+    const closed = document.createElement("span");
+    closed.textContent = "This submission was rejected.";
+    actions.append(closed);
+  } else {
+    if (submission.status === "submitted") addAction("Mark contacted", "contacted", "staff-seller-action secondary");
+    addAction("Publish listing", "published");
+    addAction("Reject", "rejected", "staff-seller-action danger");
+  }
+
+  card.append(heading, details, description, photoLinks, actions);
+  return card;
+}
+
+async function updateSellerSubmission(submission, nextStatus) {
+  const batch = firestoreSdk.writeBatch(db);
+  const submissionRef = firestoreSdk.doc(db, "sellerSubmissions", submission.id);
+  const updatedAt = firestoreSdk.serverTimestamp();
+
+  if (nextStatus === "published") {
+    const listingRef = firestoreSdk.doc(db, "vehicles", submission.id);
+    batch.set(listingRef, {
+      make: submission.make,
+      model: submission.model,
+      year: submission.year,
+      mileage: submission.mileage,
+      category: submission.category,
+      askingPrice: submission.askingPrice,
+      currency: submission.currency,
+      location: submission.location,
+      description: submission.description,
+      photoUrls: submission.photoUrls,
+      status: "available",
+      createdAt: firestoreSdk.serverTimestamp(),
+      publishedAt: firestoreSdk.serverTimestamp(),
+      updatedAt: firestoreSdk.serverTimestamp()
+    });
+    batch.update(submissionRef, {
+      status: "published",
+      listingId: submission.id,
+      updatedAt
+    });
+  } else {
+    if (nextStatus === "sold" || nextStatus === "withdrawn") {
+      batch.update(firestoreSdk.doc(db, "vehicles", submission.id), {
+        status: nextStatus === "sold" ? "sold" : "withdrawn",
+        updatedAt
+      });
+    }
+    batch.update(submissionRef, { status: nextStatus, updatedAt });
+  }
+
+  await batch.commit();
+}
+
+function renderSellerSubmissions() {
+  sellerList.replaceChildren(...sellerSubmissions.map(makeSellerSubmissionCard));
+  sellerEmptyState.hidden = sellerSubmissions.length > 0;
+  sellerResultsCount.textContent = `${sellerSubmissions.length} submissions`;
+  document.getElementById("staff-seller-count").textContent = String(sellerSubmissions.length);
+}
+
 function renderRequests() {
   const searchTerm = searchInput.value.trim().toLocaleLowerCase();
   const selectedStatus = statusFilter.value;
@@ -354,6 +555,18 @@ function watchRequests() {
   }, (error) => showNotice(errorText(error), "error"));
 }
 
+function watchSellerSubmissions() {
+  const sellerQuery = firestoreSdk.query(
+    firestoreSdk.collection(db, "sellerSubmissions"),
+    firestoreSdk.orderBy("createdAt", "desc")
+  );
+  if (stopWatchingSellerSubmissions) stopWatchingSellerSubmissions();
+  stopWatchingSellerSubmissions = firestoreSdk.onSnapshot(sellerQuery, (snapshot) => {
+    sellerSubmissions = snapshot.docs.map((item) => ({ ...item.data(), id: item.id }));
+    renderSellerSubmissions();
+  }, (error) => showNotice(errorText(error), "error"));
+}
+
 searchInput.addEventListener("input", renderRequests);
 statusFilter.addEventListener("change", renderRequests);
 
@@ -361,6 +574,7 @@ signOutButton.addEventListener("click", async () => {
   signOutButton.disabled = true;
   try {
     if (stopWatchingRequests) stopWatchingRequests();
+    if (stopWatchingSellerSubmissions) stopWatchingSellerSubmissions();
     await authSdk.signOut(auth);
     window.location.replace("login.html?return=staff");
   } catch (error) {
@@ -393,6 +607,7 @@ if (!isFirebaseConfigured) {
       loading.hidden = true;
       workspace.hidden = false;
       watchRequests();
+      watchSellerSubmissions();
     }, (error) => showAccess("Authentication error", errorText(error), true));
   } catch (error) {
     showAccess("Firebase could not start", errorText(error));

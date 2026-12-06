@@ -11,6 +11,20 @@ service cloud.firestore {
         && request.auth.token.email_verified == true;
     }
 
+    function validPhotoUrl(url) {
+      return url is string && url.size() <= 2048 && url.startsWith('https://');
+    }
+
+    function validPhotoUrls(urls) {
+      return urls is list
+        && urls.size() <= 5
+        && (urls.size() < 1 || validPhotoUrl(urls[0]))
+        && (urls.size() < 2 || validPhotoUrl(urls[1]))
+        && (urls.size() < 3 || validPhotoUrl(urls[2]))
+        && (urls.size() < 4 || validPhotoUrl(urls[3]))
+        && (urls.size() < 5 || validPhotoUrl(urls[4]));
+    }
+
     match /users/{userId} {
       allow read: if ownsAccount(userId);
       allow create, update: if ownsAccount(userId)
@@ -132,6 +146,112 @@ service cloud.firestore {
           );
         allow delete: if false;
       }
+    }
+
+    match /sellerSubmissions/{submissionId} {
+      allow create: if request.resource.data.keys().hasOnly([
+          'year', 'make', 'model', 'mileage', 'condition', 'category',
+          'askingPrice', 'currency', 'location', 'description', 'photoUrls',
+          'sellerName', 'sellerEmail', 'sellerPhone', 'transactionType',
+          'authorization', 'status', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'year', 'make', 'model', 'mileage', 'condition', 'category',
+          'askingPrice', 'currency', 'location', 'description', 'photoUrls',
+          'sellerName', 'sellerEmail', 'sellerPhone', 'transactionType',
+          'authorization', 'status', 'createdAt', 'updatedAt'
+        ])
+        && request.resource.data.year is int
+        && request.resource.data.year >= 1886
+        && request.resource.data.year <= 2030
+        && request.resource.data.make is string
+        && request.resource.data.make.size() > 0
+        && request.resource.data.make.size() <= 80
+        && request.resource.data.model is string
+        && request.resource.data.model.size() > 0
+        && request.resource.data.model.size() <= 120
+        && request.resource.data.mileage is int
+        && request.resource.data.mileage >= 0
+        && request.resource.data.mileage <= 2000000
+        && request.resource.data.condition in ['collector', 'excellent', 'good']
+        && request.resource.data.category in [
+          'Hypercar', 'Supercar', 'Grand Tourer', 'Ultra-Luxury', 'SUV', 'Coupe'
+        ]
+        && request.resource.data.askingPrice is int
+        && request.resource.data.askingPrice > 0
+        && request.resource.data.askingPrice <= 100000000
+        && request.resource.data.currency in ['EUR', 'USD', 'GBP', 'SEK']
+        && request.resource.data.location is string
+        && request.resource.data.location.size() > 0
+        && request.resource.data.location.size() <= 120
+        && request.resource.data.description is string
+        && request.resource.data.description.size() > 0
+        && request.resource.data.description.size() <= 2000
+        && validPhotoUrls(request.resource.data.photoUrls)
+        && request.resource.data.sellerName is string
+        && request.resource.data.sellerName.size() > 0
+        && request.resource.data.sellerName.size() <= 100
+        && request.resource.data.sellerEmail is string
+        && request.resource.data.sellerEmail.size() > 0
+        && request.resource.data.sellerEmail.size() <= 254
+        && request.resource.data.sellerPhone is string
+        && request.resource.data.sellerPhone.size() > 0
+        && request.resource.data.sellerPhone.size() <= 40
+        && request.resource.data.transactionType in ['cash', 'consign']
+        && request.resource.data.authorization == true
+        && request.resource.data.status == 'submitted'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow read: if isVerifiedStaff();
+      allow update: if isVerifiedStaff()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly([
+          'status', 'listingId', 'updatedAt'
+        ])
+        && request.resource.data.status in [
+          'submitted', 'contacted', 'published', 'rejected', 'sold', 'withdrawn'
+        ]
+        && request.resource.data.updatedAt == request.time
+        && (
+          request.resource.data.status != 'published'
+          || request.resource.data.listingId == submissionId
+        );
+      allow delete: if false;
+    }
+
+    match /vehicles/{vehicleId} {
+      allow read: if isVerifiedStaff() || resource.data.status == 'available';
+      allow create: if isVerifiedStaff()
+        && request.resource.data.keys().hasOnly([
+          'make', 'model', 'year', 'mileage', 'category', 'askingPrice',
+          'currency', 'location', 'description', 'photoUrls', 'status',
+          'createdAt', 'publishedAt', 'updatedAt'
+        ])
+        && request.resource.data.keys().hasAll([
+          'make', 'model', 'year', 'mileage', 'category', 'askingPrice',
+          'currency', 'location', 'description', 'photoUrls', 'status',
+          'createdAt', 'publishedAt', 'updatedAt'
+        ])
+        && request.resource.data.make is string
+        && request.resource.data.model is string
+        && request.resource.data.year is int
+        && request.resource.data.mileage is int
+        && request.resource.data.category in [
+          'Hypercar', 'Supercar', 'Grand Tourer', 'Ultra-Luxury', 'SUV', 'Coupe'
+        ]
+        && request.resource.data.askingPrice is int
+        && request.resource.data.currency in ['EUR', 'USD', 'GBP', 'SEK']
+        && request.resource.data.location is string
+        && request.resource.data.description is string
+        && validPhotoUrls(request.resource.data.photoUrls)
+        && request.resource.data.status == 'available'
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.publishedAt == request.time
+        && request.resource.data.updatedAt == request.time;
+      allow update: if isVerifiedStaff()
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status', 'updatedAt'])
+        && request.resource.data.status in ['available', 'sold', 'withdrawn']
+        && request.resource.data.updatedAt == request.time;
+      allow delete: if isVerifiedStaff();
     }
   }
 }
